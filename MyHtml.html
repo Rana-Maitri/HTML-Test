@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Badge</title>
+
+  <!-- Open Graph metadata -->
+  <meta property="og:title" content="I earned a badge!" />
+  <meta property="og:description" content="Check out the badge I received!" />
+  <meta property="og:image" content="" id="ogImage" />
+  <meta property="og:url" content="" id="ogUrl" />
+</head>
+<body>
+  <h1>Congratulations!</h1>
+  <img id="badgeImg" src="" alt="Badge" style="max-width:300px;"/>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    $(document).ready(function() {
+        // Get badge image from query string, e.g., ?img=https://www.mykoenig.com/img/vendor_logo/microsoft-cloud-t.png
+        const params = new URLSearchParams(window.location.search);
+        const badgeUrl = params.get('img');
+
+        if(badgeUrl){
+            // Set page image
+            $('#badgeImg').attr('src', badgeUrl);
+
+            // Update Open Graph meta dynamically
+            $('#ogImage').attr('content', badgeUrl);
+            $('#ogUrl').attr('content', window.location.href);
+        }
+    });
+  </script>
+</body>
+</html>
